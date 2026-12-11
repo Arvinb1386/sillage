@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-alabaster: #F5F1EC;
+  --color-ivory: #FAF8F5;
+  --color-obsidian: #151413;
+  --color-espresso: #262320;
+  --color-stone-ink: #6B655E;
+  --color-camel: #D4BC96;
+  --color-terracotta: #AC6D4B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-alabaster);
+    color: var(--color-obsidian);
+    scroll-behavior: smooth;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.font-display-condensed {
+  font-family: "Oswald", "IBM Plex Sans Arabic", sans-serif;
+  letter-spacing: 0.015em;
+}
+
+/* Ultra-thin low-opacity scrollbar strictly on home page */
+html.is-home-view {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 20, 19, 0.2) transparent;
+}
+
+html.is-home-view::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+html.is-home-view::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.is-home-view::-webkit-scrollbar-thumb {
+  background-color: rgba(21, 20, 19, 0.2);
+  border-radius: 9999px;
+}
+
+html.is-home-view::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(21, 20, 19, 0.36);
+}
+
+html.is-home-view::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Hide scrollbar everywhere outside the main page */
+html:not(.is-home-view) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html:not(.is-home-view)::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
